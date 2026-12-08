@@ -1,0 +1,131 @@
+{
+ "validator": "validate/validate_extension.py",
+ "run_dir": "results/extension",
+ "inputs": {
+  "results/extension/rows.jsonl": "93a70c3ae7e9e953984e390d7cd71719c9d3131966dde9092891b97758c5bd59",
+  "results/extension/progress.jsonl": "48af5621d76f734fcacbf9e2f857d535eb592802fa6d7f08928674e8843e71eb",
+  "results/extension/summary.json": "c7b3dcb270240ee3b589f17d0f985aa40355146a9fafac1bfd49c0adf3a47244",
+  "results/receipts/extension-run.json.gz": "9ccadc945b60c7466c6b2b44d244ba0a95ec66185496a0b2de4a98735fa94fa6"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "row count equals target 34",
+   "ok": true,
+   "detail": "34 rows"
+  },
+  {
+   "name": "included seeds strictly ascending and unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "included plus skipped cover seeds 5000..last with no gap or overlap",
+   "ok": true,
+   "detail": "34 included + 21 skipped over 55 seeds"
+  },
+  {
+   "name": "stop rule: last seed is the 34th inclusion, within 400 seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "skip reasons are protocol reasons",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress seeds equal row seeds in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress included counter runs 1..n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress times non-decreasing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "per-row identities, order rule, eligibility and correctness",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "summary.json equals recomputation from rows",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "sign test floor: merge faster on at least 24 of 34 agrees with verdict",
+   "ok": true,
+   "detail": "34 of 34"
+  },
+  {
+   "name": "sealed files match freeze.json hashes",
+   "ok": true,
+   "detail": "changed: []"
+  },
+  {
+   "name": "receipt exit 0 and printed summary equals recomputation",
+   "ok": true,
+   "detail": "results/receipts/extension-run.json.gz"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap rows 1 and 2",
+   "rejected": true
+  },
+  {
+   "name": "score change: merge time of row 6 times 1.5",
+   "rejected": true
+  },
+  {
+   "name": "score change with consistent row fields, summary left as is",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop the last row",
+   "rejected": true
+  },
+  {
+   "name": "membership change: skipped seed moved into the cohort",
+   "rejected": true
+  },
+  {
+   "name": "label flip: correct true to false on row 4",
+   "rejected": true
+  },
+  {
+   "name": "label flip: paper-units flag on row 3",
+   "rejected": true
+  },
+  {
+   "name": "label flip: verdict",
+   "rejected": true
+  },
+  {
+   "name": "label flip: run order of row 5",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.5693642705154276,
+  "n": 34,
+  "mean_log_ratio": -0.5693642705154276,
+  "ci95": [
+   -0.6473752571030906,
+   -0.4913532839277645
+  ],
+  "ci_half_width": 0.07801098658766309,
+  "verdict": "merge faster",
+  "merge_faster_trees": 34,
+  "mechanism_spearman_pairings_saved_vs_seconds_saved": 0.9192628957239793,
+  "paper_units_merge_ge_flatten": 34,
+  "all_correct": true
+ }
+}

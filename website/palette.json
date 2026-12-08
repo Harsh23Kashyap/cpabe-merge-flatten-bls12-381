@@ -1,0 +1,136 @@
+{
+ "pairs": [
+  {
+   "name": "light text on page",
+   "fg": "#1f2023",
+   "bg": "#f6f5f1",
+   "kind": "text"
+  },
+  {
+   "name": "light secondary on page",
+   "fg": "#46484e",
+   "bg": "#f6f5f1",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on page",
+   "fg": "#5c5f66",
+   "bg": "#f6f5f1",
+   "kind": "text"
+  },
+  {
+   "name": "light text on card",
+   "fg": "#1f2023",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on card",
+   "fg": "#5c5f66",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light brass ink link on page",
+   "fg": "#6e520e",
+   "bg": "#f6f5f1",
+   "kind": "text"
+  },
+  {
+   "name": "light brass ink on card",
+   "fg": "#6e520e",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light text on selected row",
+   "fg": "#1f2023",
+   "bg": "#f3ead2",
+   "kind": "text"
+  },
+  {
+   "name": "light brass mark on card",
+   "fg": "#9a7520",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light steel mark on card",
+   "fg": "#6b6e75",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light button text on brass",
+   "fg": "#1f2023",
+   "bg": "#bb912e",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on page",
+   "fg": "#ecebe6",
+   "bg": "#17181b",
+   "kind": "text"
+  },
+  {
+   "name": "dark secondary on page",
+   "fg": "#bdbcb6",
+   "bg": "#17181b",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on page",
+   "fg": "#a3a29c",
+   "bg": "#17181b",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on card",
+   "fg": "#ecebe6",
+   "bg": "#212327",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on card",
+   "fg": "#a3a29c",
+   "bg": "#212327",
+   "kind": "text"
+  },
+  {
+   "name": "dark brass ink on page",
+   "fg": "#d6ad4c",
+   "bg": "#17181b",
+   "kind": "text"
+  },
+  {
+   "name": "dark brass ink on card",
+   "fg": "#d6ad4c",
+   "bg": "#212327",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on selected row",
+   "fg": "#ecebe6",
+   "bg": "#3a3220",
+   "kind": "text"
+  },
+  {
+   "name": "dark brass mark on card",
+   "fg": "#bb912e",
+   "bg": "#212327",
+   "kind": "ui"
+  },
+  {
+   "name": "dark steel mark on card",
+   "fg": "#8d9097",
+   "bg": "#212327",
+   "kind": "ui"
+  },
+  {
+   "name": "dark button text on brass",
+   "fg": "#17181b",
+   "bg": "#bb912e",
+   "kind": "text"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "slug": "cpabe-merge-flatten-bls12-381",
+ "institution": "The University of Texas at Austin",
+ "area": "cryptography: attribute-based encryption decryption cost",
+ "accent": "#bb912e",
+ "type_pairing": "Baskerville headings / Avenir Next text / Menlo figures",
+ "archetype": "key-bench split: question and the paper's counts beside one cut key, study and tree bench below",
+ "signature": "key-blade bitting: each pairing a deep cut, each exponentiation a shallow cut, flatten and merge blades stacked"
+}

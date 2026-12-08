@@ -1,0 +1,14 @@
+{
+ "n": 34,
+ "mean_log_ratio": -0.5228449938419942,
+ "ci95": [
+  -0.6406753423425909,
+  -0.40501464534139753
+ ],
+ "ci_half_width": 0.11783034850059672,
+ "verdict": "merge faster",
+ "merge_faster_trees": 33,
+ "mechanism_spearman_pairings_saved_vs_seconds_saved": 0.8133133984189069,
+ "paper_units_merge_ge_flatten": 34,
+ "all_correct": true
+}

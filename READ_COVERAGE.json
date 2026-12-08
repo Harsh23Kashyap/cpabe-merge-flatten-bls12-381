@@ -1,0 +1,68 @@
+{
+ "paper": {
+  "title": "Ciphertext-Policy Attribute-Based Encryption",
+  "version": "DOI 10.1109/sp.2007.11 (author copy on bwaters homepage)",
+  "url": "https://www.cs.utexas.edu/~bwaters/publications/papers/cp-abe.pdf",
+  "pdf_sha256": "050ad8e01d2743aa7da5f9cf08aab743f29562ddac0dc67bcf15ce1778b42a6f"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction (opening)",
+  "4 Our Construction (4.1, 4.2, 4.3)",
+  "5 Implementation (5.1, 5.2, 5.3)",
+  "Figure 1",
+  "Figure 2",
+  "Figure 3 (a), (b), (c) inspected as a rendered image of page 10",
+  "6 Conclusions and Open Directions"
+ ],
+ "pages_total": 15,
+ "pages_read": 7,
+ "pages_skimmed": 8,
+ "pages_read_list": [
+  1,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "pages_skimmed_list": [
+  2,
+  3,
+  4,
+  11,
+  12,
+  13,
+  14,
+  15
+ ],
+ "figures_total": 3,
+ "figures_inspected": [
+  "Figure 1",
+  "Figure 2",
+  "Figure 3"
+ ],
+ "code": {
+  "repo": "none yet (fresh reimplementation planned on py_ecc 8.0.0)",
+  "commit": "",
+  "license": "MIT (py_ecc)",
+  "files_read": []
+ },
+ "excluded": [
+  {
+   "path": "Appendix A (generic group security proof, pages 12 to 15)",
+   "reason": "proof, not part of the reproduced measurement; skimmed only"
+  },
+  {
+   "path": "cpabe toolkit C source",
+   "reason": "needs PBC and GMP compiled from source; not downloaded"
+  }
+ ],
+ "open_questions": [
+  "Figure 3(c) gives no number of trials per tree size and no rule for drawing random thresholds; both must be chosen and stated.",
+  "The paper's curve is a symmetric pairing; mapping to asymmetric BLS12-381 changes which group each exponentiation is in, so the merge tradeoff in time cannot be compared directly.",
+  "Whether the naive line selects children arbitrarily in tree order or at random is not specified."
+ ]
+}

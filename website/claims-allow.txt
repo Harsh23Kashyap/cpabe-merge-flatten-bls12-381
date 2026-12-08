@@ -1,0 +1,5 @@
+# structural numbers: paper year, section number, page-not-found status
+2007
+5.1
+404
+4.0

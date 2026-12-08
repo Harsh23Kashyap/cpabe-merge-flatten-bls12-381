@@ -1,0 +1,61 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment/.venv (uv.lock, no new build), python -B, PYTHONDONTWRITEBYTECODE=1, empty PYTHONPYCACHEPREFIX so no saved bytecode was read, UV_NO_CACHE=1",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- bash -c 'cd ./environment && PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=$(mktemp -d) UV_NO_CACHE=1 .venv/bin/python -B ../scripts/run_extension.py results/extension-rerun' (exit 0)",
+  "python3 -B validate/compare_rerun.py results/extension results/extension-rerun results/rerun.json"
+ ],
+ "compared": [
+  "rows[].seed",
+  "rows[].leaves",
+  "rows[].order",
+  "rows[].ops",
+  "rows[].correct",
+  "rows[].paper_units_merge_ge_flatten",
+  "rows[].pairings_saved",
+  "skipped",
+  "summary.n",
+  "summary.verdict",
+  "summary.all_correct",
+  "summary.paper_units_merge_ge_flatten",
+  "summary.mean_log_ratio"
+ ],
+ "excluded_fields": [
+  "rows[].seconds",
+  "rows[].log_ratio",
+  "rows[].seconds_saved",
+  "progress t",
+  "summary.ci95",
+  "summary.ci_half_width",
+  "summary.merge_faster_trees",
+  "summary.mechanism_spearman_pairings_saved_vs_seconds_saved"
+ ],
+ "tolerances": {
+  "summary.mean_log_ratio": 0.05,
+  "summary.verdict": "exact",
+  "counts and seeds": "exact"
+ },
+ "first": {
+  "dir": "results/extension",
+  "mean_log_ratio": -0.5693642705154275,
+  "ci95": [
+   -0.6473752571030906,
+   -0.4913532839277644
+  ],
+  "verdict": "merge faster",
+  "merge_faster_trees": 34
+ },
+ "rerun": {
+  "dir": "results/extension-rerun",
+  "mean_log_ratio": -0.5228449938419942,
+  "ci95": [
+   -0.6406753423425909,
+   -0.40501464534139753
+  ],
+  "verdict": "merge faster",
+  "merge_faster_trees": 33
+ },
+ "mean_log_ratio_abs_difference": 0.04651927667343325,
+ "matched": true,
+ "differences": []
+}

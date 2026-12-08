@@ -1,0 +1,103 @@
+{
+ "summary": {
+  "n": 34,
+  "mean_log_ratio": -0.5693642705154275,
+  "ci95": [
+   -0.6473752571030906,
+   -0.4913532839277644
+  ],
+  "ci_half_width": 0.07801098658766309,
+  "verdict": "merge faster",
+  "merge_faster_trees": 34,
+  "mechanism_spearman_pairings_saved_vs_seconds_saved": 0.9192628957239793,
+  "paper_units_merge_ge_flatten": 34,
+  "all_correct": true
+ },
+ "skipped": [
+  {
+   "seed": 5000,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5001,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5007,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5009,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5011,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5012,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5013,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5015,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5016,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5020,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5026,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5027,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5029,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5031,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5032,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5033,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5037,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5041,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5044,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5046,
+   "reason": "no repeated used attribute"
+  },
+  {
+   "seed": 5050,
+   "reason": "no repeated used attribute"
+  }
+ ],
+ "reached_target": true
+}

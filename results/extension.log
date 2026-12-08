@@ -1,0 +1,18 @@
+
+{
+ "n": 34,
+ "mean_log_ratio": -0.5693642705154275,
+ "ci95": [
+  -0.6473752571030906,
+  -0.4913532839277644
+ ],
+ "ci_half_width": 0.07801098658766309,
+ "verdict": "merge faster",
+ "merge_faster_trees": 34,
+ "mechanism_spearman_pairings_saved_vs_seconds_saved": 0.9192628957239793,
+ "paper_units_merge_ge_flatten": 34,
+ "all_correct": true
+}
+
+RC 0 TIMED_OUT False SECONDS 375.114
+exit=0

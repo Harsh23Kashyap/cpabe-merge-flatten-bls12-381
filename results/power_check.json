@@ -1,0 +1,29 @@
+{
+ "unit_seconds_median_of_5": {
+  "pairing": 0.22865991699654842,
+  "exp_g1": 0.003739166997547727,
+  "exp_g2": 0.013852625001163688,
+  "exp_gt": 0.012797041999874637
+ },
+ "dev_trees_merge_differs": 13,
+ "modeled_log_ratio_pyecc": {
+  "mean": -0.19452981145195408,
+  "sd": 0.06766061268407579
+ },
+ "modeled_log_ratio_paper_units": {
+  "mean": 0.18153866622760334,
+  "sd": 0.041300296416198645
+ },
+ "real_log_ratio_small_trees": {
+  "values": [
+   -0.3114033064810462,
+   -0.48993669236938947,
+   -0.6033976131040046
+  ],
+  "mean": -0.4682458706514801,
+  "sd": 0.14720067114369473
+ },
+ "sd_used": 0.14720067114369473,
+ "precision_floor_ci_half_width": 0.05,
+ "n_needed": 34
+}

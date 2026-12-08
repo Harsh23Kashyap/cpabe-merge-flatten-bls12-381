@@ -1,0 +1,16 @@
+{
+ "trees": 30,
+ "trees_with_key": 29,
+ "flatten_le_naive": 29,
+ "merge_ge_flatten": 29,
+ "merge_differs": 13,
+ "mean_cost_s": {
+  "naive": 0.35500344827586205,
+  "flatten": 0.08549999999999999,
+  "merge": 0.09709310344827586
+ },
+ "mean_naive_cost_80_100_s": 0.5259499999999999,
+ "real_correct": 3,
+ "real_counter_match": 2,
+ "real_checks": 3
+}

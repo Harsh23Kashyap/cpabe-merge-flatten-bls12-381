@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Merge or flatten: CP-ABE decryption on another curve</title>
+  <meta name="description" content="An independent check of the decryption strategies in Ciphertext-Policy Attribute-Based Encryption, run on BLS12-381 in py_ecc.">
+  <script type="module" crossorigin src="/cpabe-merge-flatten-bls12-381/assets/main-GvPdCbs4.js"></script>
+  <link rel="stylesheet" crossorigin href="/cpabe-merge-flatten-bls12-381/assets/main-DTL-Rkb1.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="7" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h10v3h-2v-2h-2v3h-2v-3h-4z" fill="currentColor"/></svg>CP-ABE decryption bench</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs its data file to draw the trees and the chart; check the connection and try again.</p>
+      <button id="retry" type="button" class="btn">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="hero" aria-labelledby="q">
+        <div class="hero-text">
+          <h1 id="q">Merge or flatten: which CP-ABE decryption costs less?</h1>
+          <p class="lede">Bethencourt, Sahai and Waters (IEEE S&amp;P 2007) built ciphertext-policy attribute-based encryption. A ciphertext carries an access tree over attributes, and a key opens it only when its attributes satisfy the tree. Section 5.1 of the paper gives three ways to walk that tree during decryption.</p>
+          <h2 class="h3">What the paper showed, on its symmetric curve in its C toolkit</h2>
+          <p>Flatten was the fastest strategy. Merge removes pairings by moving work into exponentiations, and on that curve an exponentiation cost more than a pairing: the paper's unit costs are 5.5 ms per pairing and 6.4 ms per source-group exponentiation.</p>
+          <h2 class="h3">What those costs predict for our trees</h2>
+          <p>Applied to the operation counts of our 34 random access trees, the paper's unit costs predict merge at least as slow as flatten on 34 of 34. The counting side of the paper holds here. A run on a different curve and library timed the two strategies the other way round; the study section below gives the setup and the numbers.</p>
+          <p class="actions"><a class="btn" href="#bench">Open a tree</a> <a class="quiet" href="#study">Read the study</a></p>
+        </div>
+        <figure class="hero-key card" aria-labelledby="hero-cap">
+          <figcaption id="hero-cap"></figcaption>
+          <div id="hero-blades"></div>
+        </figure>
+      </section>
+
+      <section id="study" class="section" aria-labelledby="study-h">
+        <h2 id="study-h">Our study, on BLS12-381 in pure-Python py_ecc 8.0.0</h2>
+        <div class="two">
+          <div class="prose">
+            <h3>Measured times on this setup: merge ran faster</h3>
+            <p>On 34 of 34 random access trees of 6 to 12 leaves, merge decryption ran faster than flatten on BLS12-381 in py_ecc 8.0.0. Mean paired ln(t_merge / t_flatten) was -0.569, 95% interval [-0.647, -0.491]; merge took about 0.57 of flatten's time.</p>
+            <p>Pre-registered verdict: merge faster (target: mean below -0.02 with the interval below 0). 34 of 34 trees favour merge against a sign-test floor of 24 of 34. Median decryption time over the 34 trees: flatten 4.39 s, merge 2.68 s. Every decryption returned the encrypted message on 34 of 34 trees for both strategies.</p>
+            <h3>Why the order differs on this setup</h3>
+            <p>In py_ecc a pairing took 0.229 s against 0.0037 s, 0.0139 s and 0.0128 s for a G1, G2 and GT exponentiation, so a pairing costs about 16 to 62 exponentiations. Pairings saved and seconds saved have a Spearman correlation of 0.919 over 34 trees; merge saved 2 to 12 pairings per tree, mean 4.18.</p>
+            <p>The difference from the paper comes from a different setup: asymmetric BLS12-381 in pure-Python py_ecc instead of a symmetric supersingular curve in a C toolkit. It is not evidence that the paper's measurement was wrong.</p>
+          </div>
+          <figure class="card chart-card" aria-labelledby="chart-h">
+            <h3 id="chart-h">Per-tree ln(t_merge / t_flatten) on BLS12-381</h3>
+            <div id="chart" class="scroll-region" role="region" aria-label="Dot plot of the per-tree log ratio" tabindex="0"></div>
+            <figcaption id="chart-text" class="muted"></figcaption>
+            <p class="play-row"><button id="play" type="button" class="btn-quiet">Play through the trees</button> <button id="pause" type="button" class="btn-quiet">Pause</button> <span id="playstate" class="muted" aria-live="polite">paused</span></p>
+          </figure>
+        </div>
+      </section>
+
+      <section id="bench" class="section" aria-labelledby="bench-h">
+        <h2 id="bench-h">Tree bench: one tree on BLS12-381, flatten against merge</h2>
+        <p class="muted">Pick a tree to see its operation counts, its measured seconds for each strategy and whether the paper's unit costs predict the paper's order for it. Export the record and check it with the bundled checker.</p>
+        <div class="bench">
+          <div class="tree-list card" role="group" aria-label="Trees">
+            <div id="trees" class="tree-grid"></div>
+          </div>
+          <div class="card detail" id="detail" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section disclosures" aria-labelledby="more-h">
+        <h2 id="more-h">Reproduction, methods, evidence and sources</h2>
+        <details>
+          <summary>Reproduction of the paper's Figure 3(c) operation counts</summary>
+          <p>Under the paper's unit costs (5.5 ms per pairing, 6.4 ms per source-group exponentiation), the same operation counts predict merge at least as slow as flatten on 34 of 34 trees.</p>
+          <p>The naive strategy's modeled cost at 80 to 100 leaves was 0.549 s over 8 trees, about 4.2 times the 0.13 s read off Figure 3(c); the cause is unresolved and naive was left out of the extension.</p>
+        </details>
+        <details>
+          <summary>Methods and limits of the BLS12-381 run</summary>
+          <p>Each tree, key and ciphertext was decrypted once per strategy in the same process, with the order alternated by seed. 21 of 55 examined seeds were skipped because merge and flatten would do the same operations.</p>
+          <p>The planned 95% half-width was 0.05; the observed standard deviation of 0.232 against the planned 0.147 widened it to 0.078.</p>
+          <p>A clean rerun matched seeds, operation counts and correctness on 34 of 34 rows; rerun mean ln ratio -0.523, 95% interval [-0.641, -0.405], a difference of 0.047 against a 0.05 tolerance; merge faster on 33 of 34 trees.</p>
+          <p>One laptop, pure-Python pairings, small trees only. An optimised C pairing library changes the cost of a pairing against an exponentiation and could reverse the result. Nothing here bears on the security of the scheme.</p>
+        </details>
+        <details>
+          <summary>Evidence behind the BLS12-381 numbers</summary>
+          <p>A separate validator recomputed every number from the raw rows: 13 of 13 checks pass and 9 of 9 planted corruptions were rejected.</p>
+          <ul>
+            <li>Per-tree rows: results/extension/rows.jsonl (actual local execution)</li>
+            <li>Summary and verdict: results/extension/summary.json, against the sealed protocol in PROTOCOL.md (locally frozen)</li>
+            <li>Validation: results/extension-validation.json (separately implemented local validation)</li>
+            <li>Clean rerun: results/rerun.json (clean rerun)</li>
+            <li>Operation costs: results/power_check.json (actual local execution)</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>J. Bethencourt, A. Sahai, B. Waters, <a href="https://doi.org/10.1109/sp.2007.11">Ciphertext-Policy Attribute-Based Encryption</a>, IEEE Symposium on Security and Privacy 2007. Copy read from the <a href="https://www.cs.utexas.edu/~bwaters/publications/papers/cp-abe.pdf">author's page</a>.</li>
+            <li><a href="https://pypi.org/project/py_ecc/">py_ecc</a> (MIT license), used as a library for BLS12-381 pairings. The scheme itself was reimplemented for this study.</li>
+            <li>Page review followed the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Ciphertext-Policy Attribute-Based Encryption (Bethencourt, Sahai, Waters); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/cpabe-merge-flatten-bls12-381">Source and supplied research evidence</a></p></body>
+</html>

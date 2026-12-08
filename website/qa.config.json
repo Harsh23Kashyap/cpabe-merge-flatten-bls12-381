@@ -1,0 +1,15 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["cpabe-merge-prefs"],
+  "colorSchemes": ["dark"],
+  "steps": [
+    {"name": "select tree 5005", "actions": [{"click": "[data-seed='5005']"}], "expect": [{"text": ["#result", "Tree 5005 on BLS12-381: merge faster"]}, {"count": ["#detail .blade", 2]}]},
+    {"name": "open methods", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "details:nth-of-type(2) p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}
